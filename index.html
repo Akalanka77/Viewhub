@@ -1,0 +1,153 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ViewHub | Watch Videos</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#101114;color:white;
+ font-family:Arial,sans-serif;
+}
+header{
+ display:flex;justify-content:space-between;
+ align-items:center;padding:18px;
+ background:#191a20;
+}
+.logo{font-size:25px;font-weight:bold;color:#ff365d}
+nav{padding:14px;display:flex;gap:22px;overflow:auto}
+nav a{color:#ddd;text-decoration:none;white-space:nowrap}
+.hero{padding:35px 20px;background:linear-gradient(120deg,#35152a,#171923)}
+.hero h1{font-size:30px;margin-bottom:10px}
+.hero p{color:#ccc;line-height:1.5}
+.search{padding:14px}
+input{
+ width:100%;padding:14px;border-radius:9px;
+ border:1px solid #444;background:#22232a;color:white;
+ font-size:16px;
+}
+h2{padding:0 15px;margin-top:25px}
+.grid{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:13px;padding:14px;
+}
+.card{
+ background:#202127;border-radius:10px;
+ overflow:hidden;
+}
+.thumb{
+ height:115px;background:linear-gradient(135deg,#49233c,#202c48);
+ display:flex;align-items:center;justify-content:center;
+ font-size:35px;
+}
+.card h3{font-size:14px;padding:0 10px}
+.card p{font-size:12px;color:#aaa;padding:0 10px 8px}
+.ad{
+ margin:18px 14px;padding:22px;
+ background:#202127;border:1px dashed #777;
+ text-align:center;color:#bbb;border-radius:9px;
+}
+footer{
+ padding:25px;text-align:center;
+ background:#191a20;color:#aaa;font-size:13px;
+}
+button{
+ background:#ff365d;color:white;border:0;
+ padding:12px 18px;border-radius:7px;
+ font-weight:bold;
+}
+@media(min-width:700px){
+ .grid{grid-template-columns:repeat(4,1fr)}
+ .thumb{height:170px}
+ .hero{padding:65px 8%}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">▶ ViewHub</div>
+ <button onclick="alert('Welcome to ViewHub!')">Join Us</button>
+</header>
+
+<nav>
+ <a href="#">Home</a>
+ <a href="#videos">Videos</a>
+ <a href="#categories">Categories</a>
+ <a href="#about">About</a>
+</nav>
+
+<section class="hero">
+ <h1>Welcome to ViewHub</h1>
+ <p>Discover videos. Explore entertainment.
+ Enjoy your favourite content.</p>
+ <button onclick="document.getElementById('videos').scrollIntoView()">
+ Explore Videos
+ </button>
+</section>
+
+<div class="search">
+ <input id="search" type="search"
+ placeholder="Search videos..."
+ oninput="searchVideos()">
+</div>
+
+<h2 id="categories">Explore Categories</h2>
+<div class="grid">
+ <div class="card"><div class="thumb">🎬</div>
+ <h3>Entertainment</h3><p>Discover videos</p></div>
+ <div class="card"><div class="thumb">🌍</div>
+ <h3>Documentaries</h3><p>Explore the world</p></div>
+ <div class="card"><div class="thumb">🎵</div>
+ <h3>Music</h3><p>Enjoy music videos</p></div>
+ <div class="card"><div class="thumb">🎓</div>
+ <h3>Education</h3><p>Learn something new</p></div>
+</div>
+
+<div class="ad">
+ Advertisement Space
+ <p>Advertising placement</p>
+</div>
+
+<h2 id="videos">Featured Videos</h2>
+<div class="grid" id="videoGrid">
+ <div class="card">
+  <div class="thumb">▶</div>
+  <h3>Featured Video 01</h3>
+  <p>Demo content</p>
+ </div>
+ <div class="card">
+  <div class="thumb">▶</div>
+  <h3>Featured Video 02</h3>
+  <p>Demo content</p>
+ </div>
+ <div class="card">
+  <div class="thumb">▶</div>
+  <h3>Featured Video 03</h3>
+  <p>Demo content</p>
+ </div>
+ <div class="card">
+  <div class="thumb">▶</div>
+  <h3>Featured Video 04</h3>
+  <p>Demo content</p>
+ </div>
+</div>
+
+<footer id="about">
+ <h3>▶ ViewHub</h3>
+ <p>Your world of video entertainment.</p>
+ <p>© 2026 ViewHub. All rights reserved.</p>
+</footer>
+
+<script>
+function searchVideos(){
+ const q=document.getElementById('search').value.toLowerCase();
+ document.querySelectorAll('#videoGrid .card').forEach(card=>{
+  card.style.display=card.innerText.toLowerCase().includes(q)?'':'none';
+ });
+}
+</script>
+</body>
+</html>
